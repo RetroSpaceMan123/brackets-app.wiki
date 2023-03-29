@@ -23,16 +23,21 @@ type Team struct {
     * The position the team currently is in the round
   * Eliminated
     * Flags if the team is eliminated from the tournament
-* Bracket Struct
-  * Name
-    * Name of the Bracket
-  * BracketID
-    * UUID of the Bracket 
-  * UserID
-    * UUID of the owner of the Bracket
-  * Size
-    * The ammount of teams
-  * Matches
-    * The ammount of matches the bracket will have
-  * Teams
-    * Teams competing in the bracket
+* Team Functions
+  * GetAllTeams
+    * Gets all of the teams in the specified bracket
+    * Route: "/users/{username}/{bracketid}/teams"
+  * AddTeam
+    * Adds a team to the specified bracket if there's enough space, else returns a bad request error
+    * Route: "/users/{username}/{bracketid}/teams"
+    * Requires team being added to be encoded in the request body in the structure described above
+  * GetTeam
+    * Returns a team from a specified bracket based on its index as a JSON string, or returns a 404 error
+    * Route: "/users/{username}/{bracketid}/teams/{index}"
+  * UpdateTeam
+    * Updates the team from the specified bracket based on its index, and returns the updated team
+    * Route: "/users/{username}/{bracketid}/teams/{index}"
+    * Updated info must be encoded in the format of a team as described above
+  * DeleteTeam
+    * Deletes the team from the specified bracket based on its index
+    * Route: "/users/{username}/{bracketid}/teams/{index}"
