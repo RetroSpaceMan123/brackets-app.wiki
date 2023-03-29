@@ -24,7 +24,7 @@ type Team struct {
     * The position the team currently is in the round
   * Eliminated
     * Flags if the team is eliminated from the tournament
-###  Team Functions
+##  Team Functions
   * GetAllTeams
     * Gets all of the teams in the specified bracket
     * Route: "/users/{username}/{bracketid}/teams"
