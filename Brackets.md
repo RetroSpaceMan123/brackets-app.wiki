@@ -1,3 +1,5 @@
+# Brackets
+
 ```
 type Bracket struct {
 	gorm.Model
@@ -11,7 +13,7 @@ type Bracket struct {
 }
 ```
 
-* Bracket Struct
+##  Bracket Struct
   * Name
     * Name of the Bracket
   * BracketID
@@ -29,7 +31,7 @@ type Bracket struct {
       * 2 = Round Robin
   * Teams
     * Teams competing in the bracket
-* Bracket Functions
+##  Bracket Functions
   * GetAllBrackets
     * Gets all of the brackets in the database
     * Route: "/brackets"
