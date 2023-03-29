@@ -6,6 +6,7 @@ type Bracket struct {
 	UserID    string `json:"userid"`
 	Size      int    `json:"size"`
 	Matches   int    `json:"matches"`
+        Type      int    `json:"type"`
 	Teams     []Team `json:"teams"`
 }
 ```
@@ -18,9 +19,14 @@ type Bracket struct {
   * UserID
     * UUID of the owner of the Bracket
   * Size
-    * The ammount of teams
+    * The amount of teams
   * Matches
-    * The ammount of matches the bracket will have
+    * The amount of matches the bracket will have
+  * Type
+    * The type of bracket that is being stored
+      * 0 = Single Elimination
+      * 1 = Double Elimination
+      * 2 = Round Robin
   * Teams
     * Teams competing in the bracket
 * Bracket Functions
@@ -44,19 +50,3 @@ type Bracket struct {
   * DeleteBracket
     * Deletes the bracket based on the specified bracket ID
     * Route: "/users/{username}/{bracketid}"
-* Team Functions
-  * GetAllTeams
-    * Gets all of the teams in the specified bracket
-    * Route: "/brackets/{bracketid}/teams"
-  * AddTeam
-    * Adds a team to the specified bracket if there's enough space, else returns a bad request error
-    * Route: "/brackets/{bracketid}/teams"
-  * GetTeam
-    * Returns a team from a specified bracket based on its index as a JSON string, or returns a 404 error
-    * Route: "/brackets/{bracketid}/teams/{index}"
-  * UpdateTeam
-    * Updates the team from the specified bracket based on its index, and returns the updated team
-    * Route: "/brackets/{bracketid}/teams/{index}"
-  * DeleteTeam
-    * Deletes the team from the specified bracket based on its index
-    * Route: "/brackets/{bracketid}/teams/{index}"
