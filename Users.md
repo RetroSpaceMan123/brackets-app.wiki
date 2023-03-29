@@ -1,4 +1,4 @@
-### Users
+# Users
  ```
  type User struct {
 	gorm.Model
@@ -8,14 +8,14 @@
 	UUID     string `json:"uuid"`
     }
 ```
-* User Struct
+## User Struct
   * Username
     * Name Given by the user to identify themselves when logging in
   * Password
     * Hashed password used by the user to login
   * UUID
     * Unique 128 character ID given to a user to use for internal identification
-* User Functions
+## User Functions
   * GetAllUsers
     * Gets all of the users in the database
     * Route: "/users"
