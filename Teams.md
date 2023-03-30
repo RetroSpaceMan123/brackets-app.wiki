@@ -27,18 +27,18 @@ type Team struct {
 ##  Team Functions
   * GetAllTeams
     * Gets all of the teams in the specified bracket
-    * Route: "/users/{username}/{bracketid}/teams"
+    * Route: "/users/{userid}/{bracketid}/teams"
   * AddTeam
     * Adds a team to the specified bracket if there's enough space, else returns a bad request error
-    * Route: "/users/{username}/{bracketid}/teams"
+    * Route: "/users/{userid}/{bracketid}/teams"
     * Requires team being added to be encoded in the request body in the structure described above
   * GetTeam
     * Returns a team from a specified bracket based on its index as a JSON string, or returns a 404 error
-    * Route: "/users/{username}/{bracketid}/teams/{index}"
+    * Route: "/users/{userid}/{bracketid}/teams/{index}"
   * UpdateTeam
     * Updates the team from the specified bracket based on its index, and returns the updated team
-    * Route: "/users/{username}/{bracketid}/teams/{index}"
+    * Route: "/users/{userid}/{bracketid}/teams/{index}"
     * Updated info must be encoded in the format of a team as described above
   * DeleteTeam
     * Deletes the team from the specified bracket based on its index
-    * Route: "/users/{username}/{bracketid}/teams/{index}"
+    * Route: "/users/{userid}/{bracketid}/teams/{index}"
