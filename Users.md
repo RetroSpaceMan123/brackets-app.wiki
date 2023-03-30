@@ -3,9 +3,9 @@
  type User struct {
 	gorm.Model
 	Email    string `gorm:"unique" json:"email"`
-    Username string `gorm:"unique" json:"username"`
+        Username string `json:"username"`
 	Password string `json:"password"`
-	UUID     string `json:"uuid"`
+	UserID   string `gorm:"unique" json:"userid"`
     }
 ```
 ## User Struct
@@ -13,8 +13,8 @@
     * Name Given by the user to identify themselves when logging in
   * Password
     * Hashed password used by the user to login
-  * UUID
-    * Unique 128 character ID given to a user to use for internal identification
+  * UserID
+    * Unique 36 character ID given to a user to use for internal identification
 ## User Functions
   * GetAllUsers
     * Gets all of the users in the database
@@ -23,14 +23,20 @@
     * Handles sign-up events, and creates a new user in the database
     * Route: "/users/signup"
   * SignIn
-    * Handles sign-in events, and responds with an User object on succesful login
+    * Handles sign-in events, and responds with a User object on successful login
     * Route: "/users/signin"
   * GetUser
     * Returns an User based on its username from the database as a JSON string, or returns a 404 error
-    * Route: "/users/{username}"
+    * Route: "/users/{userid}"
   * UpdateUser
     * Updates the User object in the database that has the same username, and returns the updated User object
-    * Route: "/users/{username}"
+    * Route: "/users/{userid}"
   * DeleteUser
     * Deletes the user based on the specified username
-    * Route: "/users/{username}"
+    * Route: "/users/{userid}"
+  * GoogleSignUp
+    * Handles sign-up through Google, creates a new user in the database accordingly
+    * Route: "/users/googlesignup"
+  * GoogleSignIn
+    * Handles sign-in through Google
+    * Route: "/users/googlesignin"
