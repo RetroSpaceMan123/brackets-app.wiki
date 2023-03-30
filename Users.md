@@ -3,14 +3,16 @@
  type User struct {
 	gorm.Model
 	Email    string `gorm:"unique" json:"email"`
-        Username string `json:"username"`
+    Username string `json:"username"`
 	Password string `json:"password"`
 	UserID   string `gorm:"unique" json:"userid"`
     }
 ```
 ## User Struct
+  * Email
+    * Email given by the user to identify themselves when logging in
   * Username
-    * Name Given by the user to identify themselves when logging in
+    * Name given by the user
   * Password
     * Hashed password used by the user to login
   * UserID
