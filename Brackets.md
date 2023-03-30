@@ -35,20 +35,20 @@ type Bracket struct {
   * GetAllBrackets
     * Gets all of the brackets in the database
     * Route: "/brackets"
-  * GetUserBracket
+  * GetUserBrackets
     * Gets all brackets the specified user owns
-    * Route: "/users/{username}/brackets"
+    * Route: "/users/{userid}/brackets"
   * CreateBracket
     * Creates a bracket that's tied to a user id
-    * Route "/users/{username}/brackets"
+    * Route "/users/{userid}/brackets"
     * Requires a bracket as described above to be sent in the request body
   * GetBracket
     * Returns a bracket based on its bracket ID from the database as a JSON string, or returns a 404 error
-    * Route: "/users/{username}/{bracketid}"
+    * Route: "/users/{userid}/{bracketid}"
   * UpdateBracket
     * Updates the Bracket object in the database that has the same bracket ID, and returns the updated User object
-    * Route: "/users/{username}/{bracketid}"
+    * Route: "/users/{userid}/{bracketid}"
     * Requires parameters being changed to be encoded in the request body in the form of a bracket as described above
   * DeleteBracket
     * Deletes the bracket based on the specified bracket ID
-    * Route: "/users/{username}/{bracketid}"
+    * Route: "/users/{userid}/{bracketid}"
