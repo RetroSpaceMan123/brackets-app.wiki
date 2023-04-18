@@ -3,13 +3,16 @@
 ```
 type Bracket struct {
 	gorm.Model
-	Name      string `json:"name"`
-	BracketID string `gorm:"unique" json:"bracketid"`
-	UserID    string `json:"userid"`
-	Size      int    `json:"size"`
-	Matches   int    `json:"matches"`
-        Type      int    `json:"type"`
-	Teams     []Team `json:"teams"`
+	Name         string        `json:"name"`
+	BracketID    string        `gorm:"unique" json:"bracketid"`
+	UserID       string        `json:"userid"`
+	Size         int           `json:"size"`
+	Matches      int           `json:"matches"`
+        Type         int           `json:"type"`
+        Public       bool          `json:"public"`
+	Edit         bool          `json:"edit"`
+	AllowedUsers []AllowedUser `json:"allowedusers"`
+	Teams        []Team        `json:"teams"`
 }
 ```
 
@@ -29,6 +32,12 @@ type Bracket struct {
       * 0 = Single Elimination
       * 1 = Double Elimination
       * 2 = Round Robin
+  * Public
+    * Whether the bracket is viewable by anybody.
+  * Edit
+    * Whether the bracket can be edited by users added to AllowedUsers.
+  * AllowedUsers
+    * Stores the user IDs of users that are allowed to edit a bracket.
   * Teams
     * Teams competing in the bracket
 ##  Bracket Functions
