@@ -6,6 +6,7 @@
     Username string `json:"username"`
 	Password string `json:"password"`
 	UserID   string `gorm:"unique" json:"userid"`
+    Admin    bool   `json:"admin"`
     }
 ```
 ## User Struct
@@ -17,6 +18,8 @@
     * Hashed password used by the user to login
   * UserID
     * Unique 36 character ID given to a user to use for internal identification
+  * Admin
+    * Indicates whether the user has admin permissions.
 ## User Functions
   * GetAllUsers
     * Gets all of the users in the database
