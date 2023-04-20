@@ -39,9 +39,6 @@
   * DeleteUser
     * Deletes the user based on the specified username
     * Route: "/users/{userid}"
-  * GoogleSignUp
-    * Handles sign-up through Google, creates a new user in the database accordingly
-    * Route: "/users/googlesignup"
   * GoogleSignIn
-    * Handles sign-in through Google
+    * Handles sign-up and sign-in through Google, creates a new user in the database if necessary
     * Route: "/users/googlesignin"
